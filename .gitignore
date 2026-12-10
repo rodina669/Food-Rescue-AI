@@ -1,0 +1,13 @@
+@"
+venv/
+.venv/
+__pycache__/
+node_modules/
+bin/
+obj/
+.vs/
+*.csproj.user
+.env
+train.csv
+.ipynb_checkpoints/
+"@ | Out-File -Encoding utf8 .gitignore

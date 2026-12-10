@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface: #F7F8F4;
+  --card: #FFFFFF;
+  --elevated: #EEF2EC;
+  --ink: #26352D;
+  --muted: #5B6B62;
+  --line: #E3E8E1;
+  --brand: #245C45;
+  --sidebar: #245C45;
+  --primary: #245C45;
+  --primary-hover: #1B4635;
+  --on-primary: #FFFFFF;
+  --secondary: #83B692;
+  --card-shadow: 0 1px 2px rgb(16 40 28 / 0.05), 0 10px 28px -10px rgb(36 92 69 / 0.22);
+  --bar-shadow: 0 4px 18px -6px rgb(16 40 28 / 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface: #111B17;
+  --card: #1F3028;
+  --elevated: #263A31;
+  --ink: #F1F5F2;
+  --muted: #B5C4BA;
+  --line: #34483D;
+  --brand: #6FAF85;
+  --sidebar: #17251F;
+  --primary: #6FAF85;
+  --primary-hover: #5F9C75;
+  --on-primary: #0F1A15;
+  --secondary: #A3C9AD;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 28px -10px rgb(0 0 0 / 0.55);
+  --bar-shadow: 0 6px 20px -6px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-sidebar: var(--sidebar);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --shadow-card: var(--card-shadow);
+  --shadow-bar: var(--bar-shadow);
+}
+
+@theme {
+  --color-accent: #F4A261;
+  --color-accent-dark: #E8914B;
+  --color-on-accent: #26352D;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-surface font-sans text-ink antialiased;
+}
+
+/* ---------- Leaflet map ---------- */
+.leaflet-container {
+  font-family: inherit;
+  background: var(--elevated);
+}
+.leaflet-container .route-main { stroke: var(--primary); }
+.leaflet-container .route-casing { stroke: var(--card); }
+.leaflet-container .route-alt { stroke: var(--muted); }
+
+.map-pin {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+
+.leaflet-container .leaflet-tooltip {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  box-shadow: var(--bar-shadow);
+}
+.leaflet-container .leaflet-tooltip-top::before { border-top-color: var(--card); }
+
+

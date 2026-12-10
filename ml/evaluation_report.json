@@ -1,0 +1,47 @@
+{
+  "best_model": "Random Forest",
+  "features": [
+    "quantity_produced",
+    "shelf_life_hours",
+    "temperature",
+    "month",
+    "checkout_price",
+    "emailer_for_promotion",
+    "homepage_featured",
+    "source_type",
+    "category",
+    "weather"
+  ],
+  "target": "surplus_quantity",
+  "split": "time-based, train weeks <= 88",
+  "metrics": {
+    "Baseline (rate x produced)": {
+      "MAE": 8.175,
+      "RMSE": 17.963,
+      "R2": 0.892,
+      "WAPE %": 22.898,
+      "train_sec": NaN
+    },
+    "Linear Regression": {
+      "MAE": 8.165,
+      "RMSE": 16.088,
+      "R2": 0.913,
+      "WAPE %": 22.871,
+      "train_sec": 1.1
+    },
+    "Decision Tree": {
+      "MAE": 5.277,
+      "RMSE": 12.822,
+      "R2": 0.945,
+      "WAPE %": 14.781,
+      "train_sec": 6.2
+    },
+    "Random Forest": {
+      "MAE": 5.128,
+      "RMSE": 12.238,
+      "R2": 0.95,
+      "WAPE %": 14.362,
+      "train_sec": 111.1
+    }
+  }
+}
